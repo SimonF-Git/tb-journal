@@ -27,6 +27,13 @@ currently focused on a simple, independent journal client.
 - Electron desktop application
 - Linux AppImage
 
+## Thunderbird Port
+
+The `thunderbird-port` add-on adds a supported-entry-types row to the calendar
+properties dialog for CalDAV calendars. It reads the component set advertised
+by the server, including `VEVENT`, `VTODO`, and `VJOURNAL` when present. If the
+server does not advertise a component set, the dialog reports that explicitly.
+
 ## Technology
 
 - Electron

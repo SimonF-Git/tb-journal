@@ -2,6 +2,13 @@ console.log(
   browser.i18n.getMessage("backgroundStarted") || "[TB-JOURNAL] started"
 );
 
+browser.tbJournalCalendar.ping().catch(error => {
+  console.error(
+    "[TB-JOURNAL] Could not initialize the calendar properties integration",
+    error
+  );
+});
+
 
 async function openJournal() {
 

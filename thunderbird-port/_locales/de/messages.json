@@ -41,6 +41,39 @@
         "description": "Description for test VJOURNAL created via experiment API"
     },
 
+    "calendarSupportedComponentsLabel": {
+        "message": "Unterstützte Eintragstypen",
+        "description": "Label in the Thunderbird calendar properties dialog"
+    },
+    "calendarSupportedComponentsLoading": {
+        "message": "Server wird abgefragt...",
+        "description": "Status while checking advertised calendar entry types"
+    },
+    "calendarSupportedComponentsUnavailable": {
+        "message": "Für diesen Kalendertyp nicht verfügbar",
+        "description": "Status for calendars that are not CalDAV calendars"
+    },
+    "calendarSupportedComponentsNotAdvertised": {
+        "message": "Der Server hat keinen Komponentensatz angegeben",
+        "description": "Status when a CalDAV server omits supported component metadata"
+    },
+    "calendarSupportedComponentsError": {
+        "message": "Unterstützte Komponenten konnten nicht gelesen werden",
+        "description": "Status when component discovery fails"
+    },
+    "calendarComponentEvents": {
+        "message": "Termine (VEVENT)",
+        "description": "Calendar component type label"
+    },
+    "calendarComponentTasks": {
+        "message": "Aufgaben (VTODO)",
+        "description": "Calendar component type label"
+    },
+    "calendarComponentJournals": {
+        "message": "Journaleinträge (VJOURNAL)",
+        "description": "Calendar component type label"
+    },
+
     "appTitle": {
         "message": "TB Journal",
         "description": "Application title"

@@ -8,6 +8,17 @@ var { cal } =
     "resource:///modules/calendar/calUtils.sys.mjs"
   );
 
+var { ExtensionSupport } =
+  ChromeUtils.importESModule(
+    "resource:///modules/ExtensionSupport.sys.mjs"
+  );
+
+const CALENDAR_PROPERTIES_URL =
+  "chrome://calendar/content/calendar-properties-dialog.xhtml";
+
+const XHTML_NAMESPACE =
+  "http://www.w3.org/1999/xhtml";
+
 
 function dateToString(date) {
 
@@ -19,6 +30,169 @@ function dateToString(date) {
     return date.icalString;
   } catch (error) {
     return null;
+  }
+}
+
+function getCalDavProvider(calendar) {
+  const wrappedCalendar =
+    calendar.wrappedJSObject || calendar;
+
+  const uncachedCalendar =
+    wrappedCalendar.mUncachedCalendar || wrappedCalendar;
+
+  return uncachedCalendar.wrappedJSObject || uncachedCalendar;
+}
+
+async function getAdvertisedComponents(calendar) {
+  if (calendar.type !== "caldav") {
+    return null;
+  }
+
+  const provider =
+    getCalDavProvider(calendar);
+
+  if (!provider.session || typeof provider.makeUri !== "function") {
+    throw new Error("CalDAV provider request interface is unavailable");
+  }
+
+  const { CalDavPropfindRequest } =
+    ChromeUtils.importESModule(
+      "resource:///modules/caldav/CalDavRequest.sys.mjs"
+    );
+
+  const request =
+    new CalDavPropfindRequest(
+      provider.session,
+      provider,
+      provider.makeUri(),
+      ["C:supported-calendar-component-set"]
+    );
+
+  const response =
+    await request.commit();
+
+  if (!response.ok) {
+    throw new Error(
+      `CalDAV component discovery failed with status ${response.status}`
+    );
+  }
+
+  const components =
+    response.firstProps?.["C:supported-calendar-component-set"];
+
+  return components ? [...components] : [];
+}
+
+function appendSupportedComponentsRow(window, localize) {
+  const document =
+    window.document;
+
+  const table =
+    document.getElementById("calendar-properties-table");
+
+  if (!table || document.getElementById("tb-journal-supported-components-row")) {
+    return null;
+  }
+
+  const row =
+    document.createElementNS(XHTML_NAMESPACE, "tr");
+
+  row.id =
+    "tb-journal-supported-components-row";
+
+  const heading =
+    document.createElementNS(XHTML_NAMESPACE, "th");
+
+  const label =
+    document.createXULElement("label");
+
+  label.setAttribute(
+    "value",
+    localize("calendarSupportedComponentsLabel")
+  );
+
+  heading.appendChild(label);
+
+  const valueCell =
+    document.createElementNS(XHTML_NAMESPACE, "td");
+
+  const value =
+    document.createElementNS(XHTML_NAMESPACE, "span");
+
+  value.id =
+    "tb-journal-supported-components";
+
+  value.textContent =
+    localize("calendarSupportedComponentsLoading");
+
+  valueCell.appendChild(value);
+  row.append(heading, valueCell);
+
+  const insertBefore =
+    document.getElementById("calendar-color-row");
+
+  table.insertBefore(row, insertBefore);
+
+  return value;
+}
+
+function formatComponent(component, localize) {
+  const labels = {
+    VEVENT: "calendarComponentEvents",
+    VTODO: "calendarComponentTasks",
+    VJOURNAL: "calendarComponentJournals"
+  };
+
+  return labels[component]
+    ? localize(labels[component])
+    : component;
+}
+
+async function populateSupportedComponents(window, localize) {
+  const calendar =
+    window.arguments?.[0]?.calendar;
+
+  if (!calendar) {
+    throw new Error("Calendar properties dialog has no calendar argument");
+  }
+
+  const value =
+    appendSupportedComponentsRow(window, localize);
+
+  if (!value) {
+    return;
+  }
+
+  try {
+    const components =
+      await getAdvertisedComponents(calendar);
+
+    if (!value.isConnected) {
+      return;
+    }
+
+    if (components === null) {
+      value.textContent =
+        localize("calendarSupportedComponentsUnavailable");
+    } else if (components.length === 0) {
+      value.textContent =
+        localize("calendarSupportedComponentsNotAdvertised");
+    } else {
+      value.textContent =
+        components
+          .map(component => formatComponent(component, localize))
+          .join(", ");
+    }
+  } catch (error) {
+    console.error(
+      "[TB-JOURNAL] Could not read advertised calendar components",
+      error
+    );
+
+    if (value.isConnected) {
+      value.textContent =
+        localize("calendarSupportedComponentsError");
+    }
   }
 }
 
@@ -70,6 +244,33 @@ var tbJournalCalendar =
           context.extension?.localeData?.localizeMessage?.(key, substitutions);
         return msg || key;
       };
+
+      const windowListenerId =
+        `${context.extension.id}-calendar-properties-${Date.now()}-${Math.random()
+          .toString(16)
+          .slice(2)}`;
+
+      ExtensionSupport.registerWindowListener(
+        windowListenerId,
+        {
+          chromeURLs: [CALENDAR_PROPERTIES_URL],
+
+          onLoadWindow(window) {
+            populateSupportedComponents(window, t).catch(error => {
+              console.error(
+                "[TB-JOURNAL] Could not initialize calendar properties display",
+                error
+              );
+            });
+          }
+        }
+      );
+
+      context.callOnClose({
+        close() {
+          ExtensionSupport.unregisterWindowListener(windowListenerId);
+        }
+      });
 
       console.log(
         t("logExperimentGetApi")
