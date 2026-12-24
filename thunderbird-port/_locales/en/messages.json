@@ -73,6 +73,38 @@
         "message": "Journal entries (VJOURNAL)",
         "description": "Calendar component type label"
     },
+    "optionsTitle": {
+        "message": "TB Journal Options",
+        "description": "Title of the add-on options page"
+    },
+    "calendarPropertiesDisplayOption": {
+        "message": "Show supported entry types in calendar properties",
+        "description": "Option to enable or disable the calendar properties feature"
+    },
+    "calendarPropertiesDisplayDescription": {
+        "message": "Displays the event, task, and journal components advertised by CalDAV calendars.",
+        "description": "Explanation of the supported entry types option"
+    },
+    "optionsSaved": {
+        "message": "Saved",
+        "description": "Confirmation that options were saved"
+    },
+    "optionsSaveError": {
+        "message": "Could not save this setting.",
+        "description": "Error shown when saving options fails"
+    },
+    "optionsLoadError": {
+        "message": "Could not load this setting.",
+        "description": "Error shown when loading options fails"
+    },
+    "optionsSaveConsoleError": {
+        "message": "Could not save add-on options.",
+        "description": "Console error when saving options fails"
+    },
+    "optionsLoadConsoleError": {
+        "message": "Could not load add-on options.",
+        "description": "Console error when loading options fails"
+    },
 
     "appTitle": {
         "message": "TB Journal",

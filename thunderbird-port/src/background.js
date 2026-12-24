@@ -2,7 +2,38 @@ console.log(
   browser.i18n.getMessage("backgroundStarted") || "[TB-JOURNAL] started"
 );
 
-browser.tbJournalCalendar.ping().catch(error => {
+const CALENDAR_PROPERTIES_DISPLAY_SETTING =
+  "calendarPropertiesDisplayEnabled";
+
+async function setCalendarPropertiesDisplayEnabled(enabled) {
+  await browser.tbJournalCalendar.setCalendarPropertiesDisplayEnabled(enabled);
+}
+
+async function loadCalendarPropertiesDisplaySetting() {
+  const settings =
+    await browser.storage.local.get(CALENDAR_PROPERTIES_DISPLAY_SETTING);
+
+  await setCalendarPropertiesDisplayEnabled(
+    settings[CALENDAR_PROPERTIES_DISPLAY_SETTING] !== false
+  );
+}
+
+browser.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local" || !(CALENDAR_PROPERTIES_DISPLAY_SETTING in changes)) {
+    return;
+  }
+
+  setCalendarPropertiesDisplayEnabled(
+    changes[CALENDAR_PROPERTIES_DISPLAY_SETTING].newValue !== false
+  ).catch(error => {
+    console.error(
+      "[TB-JOURNAL] Could not apply the calendar properties setting",
+      error
+    );
+  });
+});
+
+loadCalendarPropertiesDisplaySetting().catch(error => {
   console.error(
     "[TB-JOURNAL] Could not initialize the calendar properties integration",
     error

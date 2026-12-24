@@ -14,6 +14,9 @@ tar --format zip -c -f "%OUTPUT%" ^
     journal.js ^
     journal-ui.js ^
     i18n.js ^
+    options.html ^
+    options.js ^
+    options.css ^
     src ^
     experiments ^
     _locales

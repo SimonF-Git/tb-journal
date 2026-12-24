@@ -19,6 +19,9 @@ const CALENDAR_PROPERTIES_URL =
 const XHTML_NAMESPACE =
   "http://www.w3.org/1999/xhtml";
 
+const calendarPropertiesListeners =
+  new Map();
+
 
 function dateToString(date) {
 
@@ -136,6 +139,12 @@ function appendSupportedComponentsRow(window, localize) {
   return value;
 }
 
+function removeSupportedComponentsRow(window) {
+  window.document
+    .getElementById("tb-journal-supported-components-row")
+    ?.remove();
+}
+
 function formatComponent(component, localize) {
   const labels = {
     VEVENT: "calendarComponentEvents",
@@ -250,25 +259,39 @@ var tbJournalCalendar =
           .toString(16)
           .slice(2)}`;
 
-      ExtensionSupport.registerWindowListener(
-        windowListenerId,
-        {
-          chromeURLs: [CALENDAR_PROPERTIES_URL],
+      const setCalendarPropertiesDisplayEnabled =
+        enabled => {
+          if (enabled && !calendarPropertiesListeners.has(windowListenerId)) {
+            ExtensionSupport.registerWindowListener(
+              windowListenerId,
+              {
+                chromeURLs: [CALENDAR_PROPERTIES_URL],
 
-          onLoadWindow(window) {
-            populateSupportedComponents(window, t).catch(error => {
-              console.error(
-                "[TB-JOURNAL] Could not initialize calendar properties display",
-                error
-              );
-            });
+                onLoadWindow(window) {
+                  populateSupportedComponents(window, t).catch(error => {
+                    console.error(
+                      "[TB-JOURNAL] Could not initialize calendar properties display",
+                      error
+                    );
+                  });
+                }
+              }
+            );
+            calendarPropertiesListeners.set(windowListenerId, true);
+          } else if (!enabled && calendarPropertiesListeners.has(windowListenerId)) {
+            ExtensionSupport.unregisterWindowListener(windowListenerId);
+            calendarPropertiesListeners.delete(windowListenerId);
+            for (const window of ExtensionSupport.openWindows) {
+              if (window.document.location.href === CALENDAR_PROPERTIES_URL) {
+                removeSupportedComponentsRow(window);
+              }
+            }
           }
-        }
-      );
+        };
 
       context.callOnClose({
         close() {
-          ExtensionSupport.unregisterWindowListener(windowListenerId);
+          setCalendarPropertiesDisplayEnabled(false);
         }
       });
 
@@ -279,6 +302,10 @@ var tbJournalCalendar =
       return {
 
         tbJournalCalendar: {
+
+          async setCalendarPropertiesDisplayEnabled(enabled) {
+            setCalendarPropertiesDisplayEnabled(enabled);
+          },
 
           async ping() {
 

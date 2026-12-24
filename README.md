@@ -33,6 +33,8 @@ The `thunderbird-port` add-on adds a supported-entry-types row to the calendar
 properties dialog for CalDAV calendars. It reads the component set advertised
 by the server, including `VEVENT`, `VTODO`, and `VJOURNAL` when present. If the
 server does not advertise a component set, the dialog reports that explicitly.
+The feature can be enabled or disabled from the add-on's Options page in
+Thunderbird's Add-ons Manager.
 
 ## Technology
 

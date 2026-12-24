@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  color: var(--in-content-page-color, #1c1b22);
+  background: var(--in-content-page-background, #fff);
+  font: message-box;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+.setting {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--in-content-box-border-color, #cfcfd8);
+  border-radius: 0.5rem;
+}
+
+.setting input {
+  margin-top: 0.2rem;
+}
+
+.setting span {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.setting small {
+  color: var(--in-content-deemphasized-text, #5b5b66);
+}
+
+#save-status {
+  min-height: 1.5em;
+}

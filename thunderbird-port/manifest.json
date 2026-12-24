@@ -23,6 +23,10 @@
       "normal"
     ]
   },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
   "experiment_apis": {
     "tbJournalCalendar": {
       "schema": "experiments/tbJournalCalendar/schema/api.json",
@@ -49,6 +53,7 @@
   },
   "permissions": [
     "tabs",
+    "storage",
     "<all_urls>"
   ]
 }

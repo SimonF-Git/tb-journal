@@ -3,6 +3,17 @@
     "namespace": "tbJournalCalendar",
     "functions": [
       {
+        "name": "setCalendarPropertiesDisplayEnabled",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "enabled",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
         "name": "ping",
         "type": "function",
         "async": true,
