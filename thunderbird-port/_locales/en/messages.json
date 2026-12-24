@@ -105,6 +105,51 @@
         "message": "Could not load add-on options.",
         "description": "Console error when loading options fails"
     },
+    "backgroundApplyCalendarPropertiesError": {
+        "message": "Could not apply the calendar properties setting."
+    },
+    "backgroundInitializeCalendarPropertiesError": {
+        "message": "Could not initialize the calendar properties integration."
+    },
+    "calendarComponentsReadConsoleError": {
+        "message": "Could not read advertised calendar components."
+    },
+    "calendarPropertiesDisplayInitializeConsoleError": {
+        "message": "Could not initialize calendar properties display."
+    },
+    "errorCalDavProviderUnavailable": {
+        "message": "The CalDAV provider request interface is unavailable."
+    },
+    "errorCalDavComponentsRequest": {
+        "message": "CalDAV component discovery failed with status $STATUS$.",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorCalendarDialogNoCalendar": {
+        "message": "The calendar properties dialog has no calendar argument."
+    },
+    "errorInvalidCaldavXml": {
+        "message": "Invalid CalDAV XML: $DETAILS$",
+        "placeholders": {
+            "details": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorHttpStatus": {
+        "message": "HTTP $STATUS$ $STATUS_TEXT$",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "status_text": {
+                "content": "$2"
+            }
+        }
+    },
 
     "appTitle": {
         "message": "TB Journal",
@@ -121,6 +166,9 @@
     "caldavUrlLabel": {
         "message": "CalDAV URL",
         "description": "Label for CalDAV URL input"
+    },
+    "caldavUrlPlaceholder": {
+        "message": "https://server.example/dav/"
     },
     "usernameLabel": {
         "message": "Username",

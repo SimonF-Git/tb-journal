@@ -1,3 +1,6 @@
+const t = (key, substitutions) =>
+    browser.i18n.getMessage(key, substitutions) || key;
+
 export async function executeCalDavRequest({
     operation,
     url,
@@ -144,7 +147,7 @@ function parseCalDavReport(xmlText) {
 
     if (parserError) {
         throw new Error(
-            `Invalid CalDAV XML: ${parserError.textContent}`
+            t("errorInvalidCaldavXml", [parserError.textContent])
         );
     }
 

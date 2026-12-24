@@ -1240,7 +1240,7 @@ async function saveJournal() {
         if (!result.ok) {
 
             throw new Error(
-                `HTTP ${result.status} ${result.statusText}`
+                t("errorHttpStatus", [String(result.status), result.statusText])
             );
         }
 

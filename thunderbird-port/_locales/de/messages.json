@@ -105,6 +105,51 @@
         "message": "Add-on-Einstellungen konnten nicht geladen werden.",
         "description": "Console error when loading options fails"
     },
+    "backgroundApplyCalendarPropertiesError": {
+        "message": "Kalendereinstellung für die Eigenschaften konnte nicht angewendet werden."
+    },
+    "backgroundInitializeCalendarPropertiesError": {
+        "message": "Die Integration der Kalendereigenschaften konnte nicht initialisiert werden."
+    },
+    "calendarComponentsReadConsoleError": {
+        "message": "Die vom Kalender angekündigten Komponenten konnten nicht gelesen werden."
+    },
+    "calendarPropertiesDisplayInitializeConsoleError": {
+        "message": "Die Anzeige der Kalendereigenschaften konnte nicht initialisiert werden."
+    },
+    "errorCalDavProviderUnavailable": {
+        "message": "Die CalDAV-Provider-Schnittstelle für Anfragen ist nicht verfügbar."
+    },
+    "errorCalDavComponentsRequest": {
+        "message": "Die CalDAV-Komponentenerkennung ist mit Status $STATUS$ fehlgeschlagen.",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorCalendarDialogNoCalendar": {
+        "message": "Im Dialog für Kalendereigenschaften fehlt das Kalenderargument."
+    },
+    "errorInvalidCaldavXml": {
+        "message": "Ungültiges CalDAV-XML: $DETAILS$",
+        "placeholders": {
+            "details": {
+                "content": "$1"
+            }
+        }
+    },
+    "errorHttpStatus": {
+        "message": "HTTP $STATUS$ $STATUS_TEXT$",
+        "placeholders": {
+            "status": {
+                "content": "$1"
+            },
+            "status_text": {
+                "content": "$2"
+            }
+        }
+    },
 
     "appTitle": {
         "message": "TB Journal",
@@ -121,6 +166,9 @@
     "caldavUrlLabel": {
         "message": "CalDAV-URL",
         "description": "Label for CalDAV URL input"
+    },
+    "caldavUrlPlaceholder": {
+        "message": "https://server.example/dav/"
     },
     "usernameLabel": {
         "message": "Benutzername",

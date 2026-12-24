@@ -46,7 +46,7 @@ function getCalDavProvider(calendar) {
   return uncachedCalendar.wrappedJSObject || uncachedCalendar;
 }
 
-async function getAdvertisedComponents(calendar) {
+async function getAdvertisedComponents(calendar, localize) {
   if (calendar.type !== "caldav") {
     return null;
   }
@@ -55,7 +55,7 @@ async function getAdvertisedComponents(calendar) {
     getCalDavProvider(calendar);
 
   if (!provider.session || typeof provider.makeUri !== "function") {
-    throw new Error("CalDAV provider request interface is unavailable");
+    throw new Error(localize("errorCalDavProviderUnavailable"));
   }
 
   const { CalDavPropfindRequest } =
@@ -76,7 +76,7 @@ async function getAdvertisedComponents(calendar) {
 
   if (!response.ok) {
     throw new Error(
-      `CalDAV component discovery failed with status ${response.status}`
+      localize("errorCalDavComponentsRequest", [String(response.status)])
     );
   }
 
@@ -162,7 +162,7 @@ async function populateSupportedComponents(window, localize) {
     window.arguments?.[0]?.calendar;
 
   if (!calendar) {
-    throw new Error("Calendar properties dialog has no calendar argument");
+    throw new Error(localize("errorCalendarDialogNoCalendar"));
   }
 
   const value =
@@ -174,7 +174,7 @@ async function populateSupportedComponents(window, localize) {
 
   try {
     const components =
-      await getAdvertisedComponents(calendar);
+      await getAdvertisedComponents(calendar, localize);
 
     if (!value.isConnected) {
       return;
@@ -194,7 +194,7 @@ async function populateSupportedComponents(window, localize) {
     }
   } catch (error) {
     console.error(
-      "[TB-JOURNAL] Could not read advertised calendar components",
+      `[TB-JOURNAL] ${localize("calendarComponentsReadConsoleError")}`,
       error
     );
 
@@ -270,7 +270,7 @@ var tbJournalCalendar =
                 onLoadWindow(window) {
                   populateSupportedComponents(window, t).catch(error => {
                     console.error(
-                      "[TB-JOURNAL] Could not initialize calendar properties display",
+                      `[TB-JOURNAL] ${t("calendarPropertiesDisplayInitializeConsoleError")}`,
                       error
                     );
                   });

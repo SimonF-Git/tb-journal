@@ -1,5 +1,9 @@
+function t(key, fallback = key) {
+  return browser.i18n.getMessage(key) || fallback;
+}
+
 console.log(
-  browser.i18n.getMessage("backgroundStarted") || "[TB-JOURNAL] started"
+  t("backgroundStarted", "[TB-JOURNAL] started")
 );
 
 const CALENDAR_PROPERTIES_DISPLAY_SETTING =
@@ -27,7 +31,7 @@ browser.storage.onChanged.addListener((changes, areaName) => {
     changes[CALENDAR_PROPERTIES_DISPLAY_SETTING].newValue !== false
   ).catch(error => {
     console.error(
-      "[TB-JOURNAL] Could not apply the calendar properties setting",
+      `[TB-JOURNAL] ${t("backgroundApplyCalendarPropertiesError")}`,
       error
     );
   });
@@ -35,7 +39,7 @@ browser.storage.onChanged.addListener((changes, areaName) => {
 
 loadCalendarPropertiesDisplaySetting().catch(error => {
   console.error(
-    "[TB-JOURNAL] Could not initialize the calendar properties integration",
+    `[TB-JOURNAL] ${t("backgroundInitializeCalendarPropertiesError")}`,
     error
   );
 });
